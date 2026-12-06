@@ -19,23 +19,23 @@ variable "storage_account_name" {
 }
 
 variable "auto_purge_enabled" {
-  type        = bool
-  default     = false
+  type    = bool
+  default = false
 }
 
 variable "snapshot_retention_days" {
-  type        = number
-  default     = 90
+  type    = number
+  default = 90
 }
 
 variable "alert_webhook_url" {
-  type        = string
-  default     = ""
+  type    = string
+  default = ""
 }
 
 variable "target_subscription_ids" {
-  type        = list(string)
-  default     = []
+  type    = list(string)
+  default = []
 }
 
 variable "application_insights_connection_string" {
@@ -45,6 +45,6 @@ variable "application_insights_connection_string" {
 }
 
 variable "tags" {
-  type        = map(string)
-  default     = {}
+  type    = map(string)
+  default = {}
 }
