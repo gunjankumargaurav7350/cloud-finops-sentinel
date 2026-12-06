@@ -80,25 +80,42 @@ cloud-finops-sentinel/
 
 ---
 
-## 🚀 Quickstart & Local Audit
+## Step-by-Step Execution Guide
 
-### 1. Run Instant Interactive Audit (PowerShell)
-To inspect your current Azure subscription for immediate cost leakages:
+### Prerequisites
+- **Terraform** `>= 1.5.0`
+- **Python** `3.10+` & **PowerShell** `7+` / `5.1`
+- **Azure CLI** (`az`) logged into your subscription
 
-```powershell
-az login
-.\scripts\run-local-audit.ps1
-```
-
-### 2. Deploy Automated Serverless Stack via Terraform
-
-```bash
-cd terraform
-terraform init
-terraform plan -out=tfplan
-terraform apply tfplan
-```
-
+### Execution Steps
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/gunjankumargaurav7350/cloud-finops-sentinel.git
+   cd cloud-finops-sentinel
+   ```
+2. **Install Python dependencies for FinOps telemetry & waste scripts**
+   ```bash
+   pip install -r src/requirements.txt
+   ```
+3. **Run local Azure subscription waste audit**
+   ```powershell
+   az login
+   ./scripts/run-local-audit.ps1
+   ```
+4. **Format & validate Parent + Child Terraform modules (`consumption_budgets`, `finops_engine`, `finops_monitoring`)**
+   ```bash
+   terraform -chdir=terraform fmt -check -recursive
+   terraform -chdir=terraform init -backend=false
+   terraform -chdir=terraform validate
+   ```
+5. **Plan & deploy FinOps infrastructure**
+   ```bash
+   terraform -chdir=terraform plan -out=tfplan
+   terraform -chdir=terraform apply tfplan
+   ```
+6. **CI/CD & Cleanup**
+   - Automated checks run in [.github/workflows/finops-ci.yml](./.github/workflows/finops-ci.yml) and [azure-pipelines.yml](./azure-pipelines.yml).
+   - Teardown: `terraform -chdir=terraform destroy`.
 ---
 
 ## 📊 Business ROI & Impact Metrics
