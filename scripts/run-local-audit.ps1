@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
     Quick FinOps Local Audit Tool for Azure Subscriptions
-    Author: Gunjan Kumar Gaurav (Senior Cloud Architect)
+    Author: Gunjan Kumar Gaurav (Cloud and DevOps Engineer)
 
 .DESCRIPTION
     Runs read-only Resource Graph queries against your connected Azure account
@@ -25,8 +25,8 @@ if (-not $account) {
     exit 1
 }
 
-Write-Host "[✓] Authenticated as: $($account.user.name)" -ForegroundColor Green
-Write-Host "[✓] Target Subscription: $($account.name) ($($account.id))" -ForegroundColor Green
+Write-Host "[OK] Authenticated as: $($account.user.name)" -ForegroundColor Green
+Write-Host "[OK] Target Subscription: $($account.name) ($($account.id))" -ForegroundColor Green
 
 Write-Host "`n[1/3] Searching for Unattached Managed Disks..." -ForegroundColor White
 $disksQuery = "resources | where type =~ 'microsoft.compute/disks' | where managedBy == '' or isnull(managedBy) | project name, resourceGroup, properties.diskSizeBytes, properties.diskTier"
@@ -36,7 +36,7 @@ if ($unattachedDisks.data.Count -gt 0) {
     Write-Host "Found $($unattachedDisks.data.Count) unattached disks:" -ForegroundColor Red
     $unattachedDisks.data | Format-Table -AutoSize
 } else {
-    Write-Host "[✓] Zero unattached disks found! Clean infrastructure." -ForegroundColor Green
+    Write-Host "[OK] Zero unattached disks found! Clean infrastructure." -ForegroundColor Green
 }
 
 Write-Host "`n[2/3] Searching for Orphaned Public IPs..." -ForegroundColor White
@@ -47,7 +47,7 @@ if ($orphanedIPs.data.Count -gt 0) {
     Write-Host "Found $($orphanedIPs.data.Count) unassociated Public IPs:" -ForegroundColor Red
     $orphanedIPs.data | Format-Table -AutoSize
 } else {
-    Write-Host "[✓] Zero orphaned public IPs found!" -ForegroundColor Green
+    Write-Host "[OK] Zero orphaned public IPs found!" -ForegroundColor Green
 }
 
 Write-Host "`n[3/3] Checking Mandatory Tag Compliance (Environment, CostCenter, Owner)..." -ForegroundColor White
